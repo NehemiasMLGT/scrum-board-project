@@ -3,6 +3,7 @@ import { Play, Pause, SkipForward, Plus, Edit3, Clock, Globe, HelpCircle } from 
 import ConfirmModal from '../Modal/ConfirmModal';
 import HelpModal from './HelpModal';
 import { useI18n } from '../../i18n/I18nContext';
+import Logo from '../../assets/logo-lockup-tagline.svg';
 
 export default function Header({
   team,
@@ -77,8 +78,16 @@ export default function Header({
       data-testid="header-container"
       className="h-[20vh] min-h-[140px] max-h-[180px] w-full bg-white border-b-2 border-slate-200 px-8 py-3 flex items-center justify-between shadow-sm select-none relative"
     >
-      {/* Mitad Izquierda: Nombre de Team y botón Agregar Team */}
-      <div className="flex flex-col justify-center gap-2 max-w-[45%]">
+      {/* Mitad Izquierda: Logo, Nombre de Team y botón Agregar Team */}
+      <div className="flex items-center gap-5 max-w-[55%]">
+        {/* Logo */}
+        <img
+          src={Logo}
+          alt="Treffest"
+          className="h-16 lg:h-20 w-auto flex-shrink-0"
+        />
+
+        <div className="flex flex-col justify-center gap-2">
         <div className="flex items-center gap-2 group cursor-context-menu">
           <h1
             data-testid="header-team-name"
@@ -108,6 +117,7 @@ export default function Header({
             <Plus className="w-3.5 h-3.5" />
             <span>{t('header.addTeamBtn')}</span>
           </button>
+        </div>
         </div>
       </div>
 

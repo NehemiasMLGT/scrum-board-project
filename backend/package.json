@@ -1,7 +1,14 @@
 {
-  "name": "scrum-board-backend",
+  "name": "treffest-backend",
   "version": "1.0.0",
-  "description": "Backend API for Scrum Meeting Board with Express and MySQL",
+  "description": "Backend REST API for Treffest – Scrum Meeting Board. Built with Express and MySQL.",
+  "author": "Manuel Morales",
+  "license": "MIT",
+  "homepage": "https://github.com/NehemiasMLGT/scrum-board-project",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NehemiasMLGT/scrum-board-project.git"
+  },
   "main": "src/server.js",
   "type": "module",
   "scripts": {

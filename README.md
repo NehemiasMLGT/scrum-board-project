@@ -46,35 +46,49 @@
 
 | Tool | Min. Version | Purpose |
 |---|---|---|
-| [Docker & Docker Compose](https://docs.docker.com/get-docker/) | Docker 24+ / Compose v2+ | MySQL 8.0 container |
-| [Node.js](https://nodejs.org/) | 18.x (20 LTS recommended) | Backend & frontend runtime |
-| npm | 9+ | Package management |
+| [Docker & Docker Compose](https://docs.docker.com/get-docker/) | Docker 24+ / Compose v2+ | Runs MySQL 8.0, Backend API, and Frontend (Nginx) |
+| [Node.js](https://nodejs.org/) *(optional, local dev only)* | 18.x (20 LTS recommended) | Local development without Docker |
 
 ---
 
-## 🚀 Quick Start
+## 🚀 Quick Start (Recommended — Docker)
+
+Run the entire stack (MySQL + Backend + Frontend) with a single command. Only one host port (`8080` by default) is exposed, avoiding conflicts with local services on ports `5000` or `3306`.
 
 ```bash
 # 1. Clone the repository
 git clone https://github.com/NehemiasMLGT/scrum-board-project.git
 cd scrum-board-project
 
-# 2. Start the MySQL database (Docker)
-docker compose up -d
+# 2. (Optional) Customize the exposed port or DB credentials
+cp .env.example .env       # e.g. change APP_PORT=8080
 
-# 3. Set up and start the backend API
-cd backend
-cp .env.example .env      # adjust credentials if needed
-npm install
-npm run dev                # → http://localhost:5000
-
-# 4. In a new terminal, start the frontend
-cd frontend
-npm install
-npm run dev                # → http://localhost:3000
+# 3. Build and start all services
+docker compose up -d --build
 ```
 
-Open **http://localhost:3000** in Chrome or Safari — you're ready to run your first stand-up! 🎉
+Open **http://localhost:8080** in Chrome or Safari — you're ready to run your first stand-up! 🎉
+
+### Local Development (Without Docker for Node.js)
+
+If you prefer running the Backend and Frontend directly with Node.js:
+
+```bash
+# 1. Start only MySQL (note: map port 3306:3306 in docker-compose.yml or use a local MySQL)
+docker compose up -d mysql
+
+# 2. Backend API
+cd backend
+cp .env.example .env
+npm install
+npm run dev                # → http://localhost:5000 (or custom PORT)
+
+# 3. Frontend (in a new terminal)
+cd frontend
+npm install
+# If your backend uses a custom port (e.g., 5001), set VITE_API_TARGET:
+VITE_API_TARGET=http://localhost:5001 npm run dev
+```
 
 ---
 
